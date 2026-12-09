@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Muhammad Zeeshan — Freelance Web Developer</title>
+<meta name="description" content="Shopify stores, WordPress websites and custom product configurators by Muhammad Zeeshan, a freelance developer based in Karachi.">
+<style>
+:root { color-scheme:light; --ink:#122d28; --cream:#f6f5ee; --line:#c7cec4; --muted:#415951; --lime:#def19b; }
+* { box-sizing:border-box }
+body { margin:0; background:var(--cream); color:var(--ink); font:1rem/1.6 'Segoe UI',Arial,sans-serif }
+a { color:inherit; text-underline-offset:.28em }
+a:hover { text-decoration-thickness:2px }
+:focus-visible { outline:3px solid #ca6c22; outline-offset:4px }
+.wrap { width:min(1160px,89%); margin:auto }
+header, .hero { background:var(--ink); color:var(--cream) }
+nav, .row, footer { display:flex; align-items:center; justify-content:space-between; gap:1rem }
+nav { padding:1.15rem 0; border-bottom:1px solid #53665e }
+.brand { display:flex; align-items:center; gap:.75rem; font-weight:650; text-decoration:none }
+.mark { display:grid; place-items:center; background:var(--lime); color:var(--ink); width:2.5rem; height:2.5rem; font:italic bold 1.3rem Georgia,serif; border-radius:50% }
+.links { display:flex; align-items:center; flex-wrap:wrap; gap:clamp(.8rem,3vw,2.4rem) }
+.links a { text-decoration:none }
+.links a:hover { text-decoration:underline }
+.hero-inner { display:grid; grid-template-columns:1.3fr .7fr; gap:7%; align-items:center; padding:clamp(3rem,7vw,6rem) 0 }
+.eyebrow, .caption { font:600 .82rem/1.5 'Courier New',monospace; letter-spacing:.1em; text-transform:uppercase }
+.eyebrow { color:var(--lime) }
+h1,h2,h3,p,figure { margin:0 }
+h1,h2,h3 { font-family:Georgia,'Times New Roman',serif; font-weight:400; line-height:1.03 }
+h1 { font-size:clamp(3.4rem,6.7vw,6.5rem); letter-spacing:-.06em; margin:1.1rem 0 1.45rem }
+h1 em { color:var(--lime); font-weight:400 }
+.lead { color:#d3dfd6; max-width:33rem; font-size:1.14rem }
+.actions { display:flex; align-items:center; flex-wrap:wrap; gap:1.5rem; margin-top:1.8rem }
+.button { display:inline-block; border-radius:5rem; padding:.78rem 1.45rem; background:var(--lime); color:var(--ink); font-weight:650; text-decoration:none }
+.button:hover { background:#ecffad }
+.portrait img { width:100%; aspect-ratio:1/1.07; object-fit:cover; border-radius:48% 48% 3px 3px; display:block; background:#82949a }
+figcaption { padding-top:.65rem; display:flex; justify-content:space-between; gap:.6rem; color:#d3dfd6; font-size:.875rem }
+section.block { padding:clamp(3.5rem,7vw,6rem) 0; border-bottom:1px solid var(--line) }
+h2 { font-size:clamp(2.6rem,5vw,4.5rem); letter-spacing:-.055em }
+h3 { font-size:2rem; letter-spacing:-.035em }
+.project { display:grid; grid-template-columns:1.15fr 1fr; margin-top:2rem; border:1px solid var(--line); border-radius:1rem; overflow:hidden; background:#fffefa }
+.stage { display:grid; place-items:center; padding:3rem 2rem; min-height:24rem; background:radial-gradient(ellipse at 30% 10%,#eadfcb,transparent 72%),#b6ae98 }
+.book { --cover:#bd5636; --pattern:repeating-linear-gradient(0deg,transparent 0 10px,#ffffff70 10px 11px); position:relative; width:min(75%,235px); aspect-ratio:.73; padding:1.4rem 1rem 1.3rem 1.8rem; display:flex; flex-direction:column; justify-content:space-between; border-radius:2px 12px 12px 2px; background:linear-gradient(90deg,#0003,transparent 5%,#0002 7%,transparent 8%),var(--cover); color:#fff; transform:rotate(-8deg); box-shadow:3px 4px #eee6cb,5px 6px #8e8677,12px 20px 24px #332e2645 }
+.book strong { font:normal clamp(1.7rem,3.8vw,3.1rem)/1 Georgia,serif; overflow-wrap:anywhere; letter-spacing:-.05em }
+.book .ruling { display:block; height:29%; background-image:var(--pattern) }
+.book small { font: .78rem monospace; letter-spacing:.09em }
+.controls { padding:clamp(1.4rem,4vw,3.5rem) }
+.controls h3 { margin:.65rem 0 }
+.controls p,.service p,.contact p { color:var(--muted) }
+.controls label { display:block; font-weight:650; font-size:.92rem; margin-top:1rem }
+input,select { display:block; width:100%; min-height:44px; font:inherit; color:var(--ink); background:#fff; border:1px solid #84988c; border-radius:.35rem; padding:.45rem .65rem }
+.fields { display:grid; grid-template-columns:1fr 1fr; gap:1rem }
+.services { display:grid; grid-template-columns:repeat(3,1fr); gap:3%; margin-top:2.2rem }
+.service { border-top:2px solid var(--ink); padding:1.25rem 0 }
+.service p { margin-top:.8rem }
+.contact { padding:clamp(3.5rem,7vw,6rem) 0 }
+.contact p { max-width:36rem; margin-top:1rem }
+.contact .button { background:var(--ink); color:white }
+footer { border-top:1px solid var(--line); padding:1.4rem 0; font-size:.94rem }
+.skip { position:absolute; left:-10000px }
+.skip:focus { left:1rem; top:1rem; background:white; color:var(--ink); z-index:2 }
+@media(max-width:740px) { .hero-inner,.project,.services { grid-template-columns:1fr } .hero-inner { gap:2.5rem } .portrait { max-width:270px } nav { align-items:flex-start; flex-wrap:wrap } .links { font-size:.94rem } .stage { min-height:20rem } .book { width:165px } .services { gap:.4rem } }
+@media(max-width:400px) { .fields { grid-template-columns:1fr; gap:0 } footer { align-items:flex-start; flex-direction:column } }
+</style>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header><nav class="wrap" aria-label="Main navigation">
+<a class="brand" href="#top"><span class="mark" aria-hidden="true">mz</span>Muhammad Zeeshan</a>
+<div class="links"><a href="#work">Work</a><a href="#services">Services</a><a href="#contact">Contact</a></div>
+</nav></header>
+<main id="main">
+<section class="hero"><div class="wrap hero-inner">
+<div><p class="eyebrow">Freelance full stack developer</p>
+<h1>Online stores &amp;<br><em>custom web apps.</em></h1>
+<p class="lead">I’m Zeeshan. I build Shopify storefronts, WordPress sites and product configurators that help customers choose exactly what they want.</p>
+<div class="actions"><a class="button" href="#contact">Discuss a project</a><a href="#work">Explore my work</a></div></div>
+<figure class="portrait"><img src="https://avatars.githubusercontent.com/u/192695698?s=640" width="400" height="428" alt="Portrait of Muhammad Zeeshan"><figcaption><span>Muhammad Zeeshan</span><span>Karachi, Pakistan</span></figcaption></figure>
+</div></section>
+<section id="work" class="wrap block"><h2>Selected work</h2>
+<article class="project"><div class="stage"><div class="book" id="cover" role="img" aria-label="Terracotta notebook with a lined cover titled Field notes"><small>MARGIN STUDIO</small><strong id="titlePreview">Field notes</strong><span class="ruling"></span></div></div>
+<div class="controls"><span class="caption">Personal project · Live demo</span><h3>Margin Studio</h3><p>A notebook configurator built for this portfolio. Try a cover title, paper colour and pattern to see your edition take shape.</p>
+<label for="coverTitle">Cover title</label><input id="coverTitle" value="Field notes" maxlength="24" autocomplete="off">
+<div class="fields"><div><label for="colour">Cover colour</label><select id="colour"><option value="#bd5636">Terracotta</option><option value="#305852">Pine</option><option value="#394d80">Indigo</option></select></div>
+<div><label for="pattern">Pattern</label><select id="pattern"><option value="lined">Lined</option><option value="grid">Grid</option><option value="plain">Plain</option></select></div></div>
+</div></article></section>
+<section id="services" class="wrap block"><h2>How I can help</h2><div class="services">
+<div class="service"><h3>Shopify stores</h3><p>Custom themes and product pages that make variants, options and purchasing decisions clear on a phone.</p></div>
+<div class="service"><h3>WordPress sites</h3><p>Service pages, landing pages and enquiry flows that your team can keep up to date after launch.</p></div>
+<div class="service"><h3>Custom web apps</h3><p>Product configurators and interactive tools built with React, Next.js and TypeScript around your business workflow.</p></div>
+</div></section>
+<section id="contact" class="wrap contact"><h2>What are you building?</h2><p>Send me your current site, what your customers need to do, and when you want to launch. We can use that to scope a first version.</p><div class="actions"><a class="button" href="mailto:muhammadzeeshan182004@gmail.com?subject=Freelance%20project%20enquiry">Email me</a><a href="https://www.linkedin.com/in/zeeshan-coder/">Message on LinkedIn</a></div></section>
+</main><footer class="wrap"><span>Muhammad Zeeshan · Karachi</span><a href="https://github.com/zeeshan-coder-source/zeeshan-coder-source.github.io">Portfolio source</a></footer>
+<script>
+const titleInput = document.querySelector('#coverTitle');
+const colour = document.querySelector('#colour');
+const pattern = document.querySelector('#pattern');
+const cover = document.querySelector('#cover');
+const line = 'repeating-linear-gradient(0deg, transparent 0 10px, #ffffff70 10px 11px)';
+const patterns = { lined: line, grid: line + ', ' + line.replace('0deg', '90deg'), plain: 'none' };
+
+function updateCover() {
+  const title = titleInput.value.trim() || 'Untitled';
+  document.querySelector('#titlePreview').textContent = title;
+  cover.style.setProperty('--cover', colour.value);
+  cover.style.setProperty('--pattern', patterns[pattern.value]);
+  const colourName = colour.selectedOptions[0].textContent;
+  cover.setAttribute('aria-label', colourName + ' notebook with a ' + pattern.value + ' cover titled ' + title);
+}
+
+titleInput.addEventListener('input', updateCover);
+colour.addEventListener('change', updateCover);
+pattern.addEventListener('change', updateCover);
+updateCover();
+</script>
+</body></html>
