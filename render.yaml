@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: zeeshan-portfolio-studio
+    runtime: node
+    plan: free
+    buildCommand: node --check server.mjs
+    startCommand: node server.mjs
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: NODE_ENV
+        value: production
+      - key: HOST
+        value: 0.0.0.0
+      - key: PORTFOLIO_ADMIN_KEY
+        generateValue: true
+      - key: GITHUB_TOKEN
+        sync: false

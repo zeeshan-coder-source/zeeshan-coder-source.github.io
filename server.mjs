@@ -1,20 +1,33 @@
 import http from 'node:http';
-import {timingSafeEqual,createHash} from 'node:crypto';
+import {createLogin} from './session.mjs';
 import {readFile} from 'node:fs/promises';
 import {readContent,publishContent} from './github-content.mjs';
 import {validate} from './schema.mjs';
 const {PORTFOLIO_ADMIN_KEY:admin,GITHUB_TOKEN:token}=process.env;
 if(!admin||admin.length<24||!token)throw Error('Set PORTFOLIO_ADMIN_KEY (at least 24 characters) and GITHUB_TOKEN before starting.');
-const hash=value=>createHash('sha256').update(value).digest();
-const expected=hash('Bearer '+admin);
+const login=createLogin(admin,{secure:process.env.NODE_ENV==='production'||Boolean(process.env.RENDER)});
 const publicFiles=new Set(['index.html','content.json','portfolio.js','layout.css','schema.mjs','github-content.mjs','admin/index.html','admin/admin.css','admin/admin.js']);
 const mime={html:'text/html',css:'text/css',js:'text/javascript',mjs:'text/javascript',json:'application/json'};
 http.createServer(async(req,res)=>{
  const json=(code,obj)=>{res.writeHead(code,{'Content-Type':'application/json','Cache-Control':'no-store'});res.end(JSON.stringify(obj))};
  try{
  const path=new URL(req.url,'http://localhost').pathname;
+ if(path==='/healthz')return json(200,{ok:true});
+ if(req.method==='POST'||req.method==='PUT'){
+   const origin=req.headers.origin;
+   if(origin && new URL(origin).host!==req.headers.host)return json(403,{error:'Unexpected request origin.'});
+   if(!req.headers['content-type']?.startsWith('application/json'))return json(415,{error:'Expected JSON.'});
+ }
+ if(path==='/api/session'){
+   if(req.method==='GET')return json(200,{signedIn:Boolean(login.session(req))});
+   if(req.method!=='POST')return json(405,{error:'Unsupported method.'});
+   let bytes=0;const parts=[];for await(const chunk of req){bytes+=chunk.length;if(bytes>4096)return json(413,{error:'Request too large.'});parts.push(chunk)}
+   let body;try{body=JSON.parse(Buffer.concat(parts))}catch{return json(400,{error:'Invalid request.'})}
+   if(body?.action==='logout'){login.logout(req,res);return json(200,{signedIn:false})}
+   const code=login.login(req,res,body?.password);return json(code,code===200?{signedIn:true}:{error:code===429?'Too many attempts. Try again in one minute.':'Incorrect password.'});
+ }
  if(path==='/api/content'){
-   if(!timingSafeEqual(expected,hash(req.headers.authorization||'')))return json(401,{error:'Invalid admin key.'});
+   if(!login.session(req))return json(401,{error:'Please sign in to your dashboard.'});
    if(req.method==='GET')return json(200,await readContent(token));
    if(req.method!=='PUT')return json(405,{error:'Unsupported method.'});
    if(!req.headers['content-type']?.startsWith('application/json'))return json(415,{error:'Expected JSON.'});

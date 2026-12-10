@@ -6,9 +6,18 @@ const server=document.body.dataset.backend==='node';
 let key='',data,sha,active='profile',dirty=false;
 const titles={profile:'Profile',projects:'Projects',services:'Services',contact:'Contact'};
 const status=text=>$('#status').textContent=text;
-if(server){$('#instructions').textContent='Enter your server admin key to manage portfolio content.';$('label[for=key]').textContent='Admin key'}
+if(server){
+ $('#login h2').textContent='Owner sign in';
+ $('#instructions').textContent='Use your portfolio password to manage projects, services and contact details.';
+ $('label[for=key]').textContent='Portfolio password';$('#key').autocomplete='current-password';
+ $('#connect button').textContent='Sign in';$('#logout').textContent='Sign out';
+}
+async function session(action,password){
+ const res=await fetch('/api/session',{method:action?'POST':'GET',credentials:'same-origin',cache:'no-store',headers:{'Content-Type':'application/json'},body:action?JSON.stringify({action,password}):undefined});
+ const result=await res.json();if(!res.ok)throw Error(result.error);return result;
+}
 async function api(method,body){
- const res=await fetch('/api/content',{method,headers:{Authorization:'Bearer '+key,'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined,cache:'no-store'});
+ const res=await fetch('/api/content',{method,headers:{'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined,cache:'no-store'});
  const result=await res.json();if(!res.ok)throw Error(result.error);return result;
 }
 async function load(){
@@ -16,8 +25,8 @@ async function load(){
  data=validate(result.data);sha=result.sha;dirty=false;
  $('#login').hidden=true;$('#editor').hidden=false;render();status('Loaded the published content.');
 }
-$('#connect').onsubmit=async e=>{e.preventDefault();key=$('#key').value.trim();$('#key').value='';const btn=(e.submitter||$('#connect button'));btn.disabled=true;
- try{await load()}catch(err){key='';status(err.message)}finally{btn.disabled=false}};
+$('#connect').onsubmit=async e=>{e.preventDefault();const secret=$('#key').value;if(!server)key=secret.trim();$('#key').value='';const btn=(e.submitter||$('#connect button'));btn.disabled=true;
+ try{if(server)await session('login',secret);await load()}catch(err){key='';status(err.message)}finally{btn.disabled=false}};
 function changed(){dirty=true;status('Draft changes are ready to publish.')}
 function action(label,run){const b=el('button',label);b.type='button';b.onclick=run;return b}
 function controls(row,container){
@@ -55,6 +64,8 @@ $('#edit').onsubmit=async e=>{
  catch(err){status(err.message)}finally{$('#editor').inert=false}
 };
 $('#reload').onclick=async()=>{if(dirty&&!confirm('Discard this draft and load the published version?'))return;try{await load()}catch(err){status(err.message)}};
-$('#logout').onclick=()=>{if(dirty&&!confirm('Disconnect and discard this draft?'))return;key='';data=null;sha=null;dirty=false;$('#panel').replaceChildren();$('#editor').hidden=true;$('#login').hidden=false;status('Disconnected.')};
+$('#logout').onclick=async()=>{if(dirty&&!confirm('Disconnect and discard this draft?'))return;if(server){try{await session('logout')}catch(err){status(err.message);return}}key='';data=null;sha=null;dirty=false;$('#panel').replaceChildren();$('#editor').hidden=true;$('#login').hidden=false;status('Disconnected.')};
 $('#export').onclick=()=>{const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));const a=el('a');a.href=url;a.download='portfolio-draft.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
 window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
+
+if(server)session().then(s=>s.signedIn&&load()).catch(err=>status(err.message));
