@@ -230,6 +230,7 @@ portrait.onload = () => {
     varying vec2 uv;
     uniform sampler2D photo;
     uniform vec2 pointer;
+    uniform float strength;
     float bump(vec2 p,vec2 center,vec2 width){
       vec2 d=(p-center)/width;
       return exp(-dot(d,d));
@@ -237,17 +238,23 @@ portrait.onload = () => {
     void main(){
       vec2 p=(uv-.5)/.90+.5;
       float face=bump(p,vec2(.5,.44),vec2(.23,.32));
-      float nose=bump(p,vec2(.505,.477),vec2(.048,.09));
-      float depth=.72*face+.26*nose+.13*bump(p,vec2(.48,.19),vec2(.21,.14));
-      p -= pointer*(depth-.18)*vec2(.029,.022);
-      vec4 base=texture2D(photo,p);
-      vec2 grid=(p+pointer*(1.-depth)*.008)*214.;
+      vec2 radial=p-pointer;
+      float field=(1.-smoothstep(.015,.165,length(radial)))*strength;
+      // Separate near and far grains locally; leave the resting photographic texture intact.
+      vec2 ray=radial+vec2(.009,-.012);
+      vec2 front=p-ray*field*.31;
+      vec2 back=p+ray*field*.14;
+      vec4 base=texture2D(photo,p-ray*field*.085);
+      vec2 grid=front*214.;
       vec2 cell=floor(grid);
       float seed=fract(sin(dot(mod(cell,64.),vec2(12.31,5.17)))*437.);
       vec2 offset=(vec2(seed,fract(seed*17.7))-.5)*.45;
       float dotLight=1.-smoothstep(.10,.49,length(fract(grid)-.5-offset));
-      float grain=mix(.24,.075,face);
+      vec2 distant=fract(back*214.+vec2(.29,.61))-.5;
+      float recessed=1.-smoothstep(.06,.37,length(distant));
+      float grain=mix(.24,.075,face)+field*.22;
       vec3 silver=base.rgb*(1.-grain*.55)+grain*dotLight*(.45+.55*base.r);
+      silver*=1.-.14*field*recessed;
       float inside=step(0.,min(p.x,p.y))*step(max(p.x,p.y),1.);
       gl_FragColor=vec4(silver,base.a*inside);
     }`));
@@ -265,18 +272,23 @@ portrait.onload = () => {
   for(const axis of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T]) gl.texParameteri(gl.TEXTURE_2D,axis,gl.CLAMP_TO_EDGE);
   for(const filter of [gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER]) gl.texParameteri(gl.TEXTURE_2D,filter,gl.LINEAR);
   gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,cutout);
-  const location=gl.getUniformLocation(program,'pointer');
-  let x=0,y=0,targetX=0,targetY=0,frame=0,last=0;
+  const pointerLocation=gl.getUniformLocation(program,'pointer');
+  const strengthLocation=gl.getUniformLocation(program,'strength');
+  let x=.5,y=.5,targetX=.5,targetY=.5,strength=0,targetStrength=0,frame=0,last=0;
   function schedule(){if(!frame)frame=requestAnimationFrame(draw)}
   function draw(time){
     frame=0;
-    const ease=1-Math.exp(-Math.min(64,last?time-last:16)/85);
+    const dt=last?Math.min(64,time-last):16;
     last=time;
-    x+=(targetX-x)*ease;
-    y+=(targetY-y)*ease;
-    if(Math.abs(targetX-x)+Math.abs(targetY-y)<.0008){x=targetX;y=targetY;last=0}
-    else schedule();
-    gl.uniform2f(location,x,y);
+    const follow=1-Math.exp(-dt/42);
+    x+=(targetX-x)*follow;
+    y+=(targetY-y)*follow;
+    strength+=(targetStrength-strength)*(1-Math.exp(-dt/(targetStrength?75:125)));
+    if(Math.abs(targetX-x)+Math.abs(targetY-y)+Math.abs(targetStrength-strength)<.001){
+      x=targetX;y=targetY;strength=targetStrength;last=0;
+    } else schedule();
+    gl.uniform2f(pointerLocation,x,y);
+    gl.uniform1f(strengthLocation,strength);
     gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
   }
   function resize(){
@@ -285,17 +297,27 @@ portrait.onload = () => {
     gl.viewport(0,0,size,size);
     schedule();
   }
-  function rest(){targetX=targetY=0;if(motion.matches)x=y=0;schedule()}
-  hero.addEventListener('pointermove',e=>{
+  function rest(){
+    targetStrength=0;
+    targetX=x;targetY=y;
+    if(motion.matches)strength=0;
+    schedule();
+  }
+  function followPointer(e){
     if(motion.matches)return;
     const box=plane.getBoundingClientRect();
-    targetX=2*clamp((e.clientX-box.left)/box.width)-1;
-    targetY=2*clamp((e.clientY-box.top)/box.height)-1;
+    targetX=((e.clientX-box.left)/box.width-.5)/.9+.5;
+    targetY=((e.clientY-box.top)/box.height-.5)/.9+.5;
+    if(strength===0){x=targetX;y=targetY}
+    targetStrength=1;
     schedule();
-  });
-  hero.addEventListener('pointerleave',rest);
-  hero.addEventListener('pointercancel',rest);
-  hero.addEventListener('pointerup',e=>{if(e.pointerType!=='mouse')rest()});
+  }
+  plane.addEventListener('pointerenter',followPointer);
+  plane.addEventListener('pointermove',followPointer);
+  plane.addEventListener('pointerleave',rest);
+  plane.addEventListener('pointercancel',rest);
+  plane.addEventListener('pointerup',e=>{if(e.pointerType!=='mouse')rest()});
+  window.addEventListener('blur',rest);
   motion.addEventListener('change',rest);
   plane.addEventListener('webglcontextlost',fallback,{once:true});
   new ResizeObserver(resize).observe(plane);
