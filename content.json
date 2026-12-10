@@ -1,0 +1,38 @@
+{
+  "profile": {
+    "name": "Muhammad Zeeshan",
+    "location": "Karachi, Pakistan",
+    "role": "Freelance full stack developer",
+    "headline": "I build Shopify storefronts, WordPress sites and custom product configurators.",
+    "about": "I’m a full stack developer based in Karachi. I work on the decisions that make a website useful: how a shopper chooses a variant, how a business updates a page, and how a custom tool fits into someone’s day.",
+    "stack": "Shopify, WordPress, React, Next.js, TypeScript, Node.js, MongoDB"
+  },
+  "projects": [
+    {
+      "title": "Margin Studio",
+      "description": "An interactive notebook configurator. Give your edition a title, then try different covers and patterns in the live preview.",
+      "type": "configurator",
+      "url": ""
+    }
+  ],
+  "services": [
+    {
+      "title": "Shopify storefronts",
+      "description": "Custom themes, product pages and variant selectors built around the way your customers shop."
+    },
+    {
+      "title": "WordPress websites",
+      "description": "Landing pages and service websites with editing tools your team can use after launch."
+    },
+    {
+      "title": "Custom web applications",
+      "description": "Product configurators, dashboards and interactive tools built around your business workflow."
+    }
+  ],
+  "contact": {
+    "heading": "What are you building?",
+    "description": "Tell me what you want to launch, who it’s for and your ideal timeline.",
+    "email": "muhammadzeeshan182004@gmail.com",
+    "linkedin": "https://www.linkedin.com/in/zeeshan-coder/"
+  }
+}

@@ -100,12 +100,12 @@ input,select {background:#1f2028;border-color:#636570}
 .particle-portrait figcaption {display:block;color:#e5e6ed;font-size:.95rem;letter-spacing:.04em}
 .particle-portrait figcaption span {color:#b7bac8}
 </style>
-</head>
+<link rel="stylesheet" href="./layout.css"><script type="module" src="./portfolio.js"></script></head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
 <header><nav class="wrap" aria-label="Main navigation">
 <a class="brand" href="#top"><span class="mark" aria-hidden="true">mz</span>Muhammad Zeeshan</a>
-<div class="links"><a href="#work">Work</a><a href="#services">Services</a><a href="#contact">Contact</a></div>
+<div class="links"><a href="#work">Work</a><a href="#about">About</a><a href="#services">Services</a><a href="#contact">Contact</a></div>
 </nav></header>
 <main id="main">
 <section class="hero" aria-labelledby="hero-title">
@@ -123,13 +123,14 @@ input,select {background:#1f2028;border-color:#636570}
 <div class="fields"><div><label for="colour">Cover colour</label><select id="colour"><option value="#bd5636">Terracotta</option><option value="#305852">Pine</option><option value="#394d80">Indigo</option></select></div>
 <div><label for="pattern">Pattern</label><select id="pattern"><option value="lined">Lined</option><option value="grid">Grid</option><option value="plain">Plain</option></select></div></div>
 </div></article></section>
+<section class="wrap block about" id="about"><h2>About me</h2><div><p id="about-text"></p><ul class="stack" aria-label="Technologies"></ul></div></section>
 <section id="services" class="wrap block"><h2>How I can help</h2><div class="services">
 <div class="service"><h3>Shopify stores</h3><p>Custom themes and product pages that make variants, options and purchasing decisions clear on a phone.</p></div>
 <div class="service"><h3>WordPress sites</h3><p>Service pages, landing pages and enquiry flows that your team can keep up to date after launch.</p></div>
 <div class="service"><h3>Custom web apps</h3><p>Product configurators and interactive tools built with React, Next.js and TypeScript around your business workflow.</p></div>
 </div></section>
 <section id="contact" class="wrap contact"><h2>What are you building?</h2><p>Send me your current site, what your customers need to do, and when you want to launch. We can use that to scope a first version.</p><div class="actions"><a class="button" href="mailto:muhammadzeeshan182004@gmail.com?subject=Freelance%20project%20enquiry">Email me</a><a href="https://www.linkedin.com/in/zeeshan-coder/">Message on LinkedIn</a></div></section>
-</main><footer class="wrap"><span>Muhammad Zeeshan · Karachi</span><a href="https://github.com/zeeshan-coder-source/zeeshan-coder-source.github.io">Portfolio source</a></footer>
+</main><footer class="wrap"><span>Muhammad Zeeshan · Karachi</span><a href="https://github.com/zeeshan-coder-source/zeeshan-coder-source.github.io">Portfolio source</a><a href="./admin/">Dashboard</a></footer>
 <script>
 const titleInput = document.querySelector('#coverTitle');
 const colour = document.querySelector('#colour');
