@@ -13,6 +13,12 @@
       "description": "An interactive notebook configurator. Give your edition a title, then try different covers and patterns in the live preview.",
       "type": "configurator",
       "url": ""
+    },
+    {
+      "title": "Type Study",
+      "description": "A responsive typography tool for testing a headline before it goes into a website. Adjust the reading width and type scale, then export the CSS.",
+      "type": "typography",
+      "url": ""
     }
   ],
   "services": [
@@ -34,5 +40,19 @@
     "description": "Tell me what you want to launch, who it’s for and your ideal timeline.",
     "email": "muhammadzeeshan182004@gmail.com",
     "linkedin": "https://www.linkedin.com/in/zeeshan-coder/"
-  }
+  },
+  "process": [
+    {
+      "title": "Scope the first release",
+      "description": "We map the audience, the action visitors should take and the content you already have. You get a written scope with pages, features and acceptance criteria."
+    },
+    {
+      "title": "Build a working preview",
+      "description": "I prototype the most important interaction first. You can try the storefront or tool on your phone and give feedback before the rest is built."
+    },
+    {
+      "title": "Launch and hand over",
+      "description": "We check responsive layouts, keyboard navigation, forms and the publishing flow together. I hand over the source and a guide to updating the site."
+    }
+  ]
 }

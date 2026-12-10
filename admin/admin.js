@@ -4,7 +4,7 @@ const $=s=>document.querySelector(s);
 const el=(name,text='')=>Object.assign(document.createElement(name),{textContent:text});
 const server=document.body.dataset.backend==='node';
 let key='',data,sha,active='profile',dirty=false;
-const titles={profile:'Profile',projects:'Projects',services:'Services',contact:'Contact'};
+const titles={profile:'Profile',projects:'Projects',services:'Services',process:'Process',contact:'Contact'};
 const status=text=>$('#status').textContent=text;
 if(server){
  $('#login h2').textContent='Owner sign in';
@@ -32,7 +32,7 @@ function action(label,run){const b=el('button',label);b.type='button';b.onclick=
 function controls(row,container){
  for(const [field,label] of Object.entries(fields[active])){
    const wrap=el('label',label);let input;
-   if(field==='type'){input=el('select');for(const [v,t] of [['project','Project link'],['configurator','Interactive notebook demo']]){const o=el('option',t);o.value=v;input.append(o)}}
+   if(field==='type'){input=el('select');for(const [v,t] of [['project','Project link'],['configurator','Interactive notebook demo'],['typography','Typography tool']]){const o=el('option',t);o.value=v;input.append(o)}}
    else input=el(['about','headline','description'].includes(field)?'textarea':'input');
    input.value=row[field];input.required=field!=='url';input.maxLength=3500;
    if(field==='email')input.type='email';if(field==='url'||field==='linkedin')input.type='url';
@@ -52,7 +52,7 @@ function render(){
    buttons.append(action('Remove from draft',()=>{rows.splice(i,1);changed();render()}));
    group.append(buttons);panel.append(group);
  });
- panel.append(action(active==='projects'?'Add project':'Add service',()=>{
+ panel.append(action(active==='projects'?'Add project':active==='process'?'Add step':'Add service',()=>{
    const row=Object.fromEntries(Object.keys(fields[active]).map(k=>[k,k==='type'?'project':'']));rows.push(row);changed();render();$('#panel fieldset:last-of-type input')?.focus();
  }));
 }
