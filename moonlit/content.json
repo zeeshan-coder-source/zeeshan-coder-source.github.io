@@ -1,0 +1,159 @@
+{
+  "profile": {
+    "name": "Zeeshan",
+    "headline": "Beyond ordinary.\nBuilt with soul.",
+    "intro": "I turn complex ideas into beautifully simple digital experiences. Full-stack development, bespoke Shopify stores, and configurators built around your vision.",
+    "available": true
+  },
+  "projects": [
+    {
+      "id": "concept-1",
+      "title": "AURA / Objects of intention",
+      "category": "Shopify",
+      "description": "Concept storefront for a considered collection of everyday objects. A custom shopping experience with a tactile visual language.",
+      "stack": "Shopify · Liquid · JavaScript",
+      "url": "",
+      "image": "",
+      "tone": "sand"
+    },
+    {
+      "id": "concept-2",
+      "title": "MONO / Make it yours",
+      "category": "Configurator",
+      "description": "Interactive product configuration concept. Explore material, finish and size with instant visual feedback.",
+      "stack": "React · TypeScript · CSS 3D",
+      "url": "",
+      "image": "",
+      "tone": "dark"
+    },
+    {
+      "id": "concept-3",
+      "title": "ORBIT / A clearer workspace",
+      "category": "Full-stack",
+      "description": "A dashboard concept that brings projects, activity and decisions into one focused workspace.",
+      "stack": "React · D1 · Server APIs",
+      "url": "",
+      "image": "",
+      "tone": "violet"
+    }
+  ],
+  "content": {
+    "heroRole": "CUSTOM FULL-STACK & SHOPIFY DEVELOPER",
+    "heroImage": "./images/zeeshan.jpg",
+    "heroImageAlt": "Muhammad Zeeshan, full-stack and Shopify developer",
+    "dayBackground": "./images/alpine-dawn.jpg",
+    "nightBackground": "./images/alpine-night.jpg",
+    "workTitle": "Good design.\nEven better execution.",
+    "expertiseTitle": "From first idea\nto the last pixel.",
+    "aboutTitle": "A developer’s mind.\nA designer’s eye.",
+    "contactTitle": "Your next\nbig thing\nstarts here.",
+    "aboutLead": "I’m Zeeshan. I build at the intersection of design, technology, and a healthy obsession with the details.",
+    "aboutBody": "My focus is custom full-stack development, Shopify themes, and product configurators. I care about how an experience feels just as much as how it works under the hood. Each project starts with a clear understanding of your brand, your customers and the workflow you want to improve.",
+    "services": [
+      {
+        "title": "Full-stack development",
+        "desc": "Custom web applications with considered interfaces, server APIs and structured data. From focused business tools to complete product experiences.",
+        "tags": "React / TypeScript / APIs / Databases"
+      },
+      {
+        "title": "Custom Shopify experiences",
+        "desc": "Bespoke Liquid themes, flexible storefront sections and brand-led shopping journeys. Built around your products and the way your customers shop.",
+        "tags": "Liquid / Custom themes / Storefront UX"
+      },
+      {
+        "title": "Product configurators",
+        "desc": "Help customers make a product their own with interactive options, responsive previews and carefully defined configuration rules.",
+        "tags": "Live previews / Product logic / Custom UI"
+      }
+    ],
+    "deliverables": [
+      {
+        "title": "Distinctive by design",
+        "desc": "A visual direction shaped around your brand, reusable components and consistent interaction details."
+      },
+      {
+        "title": "Every screen considered",
+        "desc": "Responsive layouts, touch-friendly controls, readable content and reduced-motion options."
+      },
+      {
+        "title": "Logic that fits your business",
+        "desc": "Custom workflows, product options and server-side data flows shaped around your requirements."
+      },
+      {
+        "title": "Care at every layer",
+        "desc": "Input validation, deliberate access controls and documented integration and deployment requirements."
+      }
+    ],
+    "process": [
+      {
+        "title": "Discover",
+        "desc": "Clarify the audience, goals, constraints and the problem worth solving. Agree on scope and a practical plan."
+      },
+      {
+        "title": "Design",
+        "desc": "Shape the visual direction, map key journeys and refine interactions before implementation."
+      },
+      {
+        "title": "Develop",
+        "desc": "Build the frontend and backend, connect the data and refine the details across screen sizes."
+      },
+      {
+        "title": "Deliver",
+        "desc": "Review the agreed flows, prepare source and documentation, then plan the next phase."
+      }
+    ],
+    "skills": [
+      "React",
+      "TypeScript",
+      "Shopify Liquid",
+      "Three.js",
+      "Custom APIs",
+      "SQL / D1",
+      "Product logic",
+      "Design systems"
+    ],
+    "engagements": [
+      {
+        "title": "Build something new",
+        "desc": "From the first concept to a custom application, storefront or configurator.",
+        "tags": "Discovery · Design · Development"
+      },
+      {
+        "title": "Elevate what exists",
+        "desc": "Improve an existing interface, extend a Shopify theme or add custom functionality.",
+        "tags": "Review · Refinement · Integration"
+      },
+      {
+        "title": "Keep moving forward",
+        "desc": "A separately scoped plan for improvements, fixes and the next phase of your product.",
+        "tags": "Iteration · Documentation · Handover"
+      }
+    ],
+    "faqs": [
+      {
+        "question": "What kind of projects do you take on?",
+        "answer": "Custom web applications, bespoke Shopify themes and product configurators. Share your goals so we can determine the right scope and approach."
+      },
+      {
+        "question": "Can you work with an existing design or Shopify store?",
+        "answer": "Yes. An existing design system, Figma file or Shopify storefront can be the starting point. We first review its structure, dependencies and required improvements."
+      },
+      {
+        "question": "How are timeline and pricing decided?",
+        "answer": "They depend on scope, integrations and content readiness. We agree on deliverables, milestones and an estimate before development begins."
+      },
+      {
+        "question": "Will I receive the source code and documentation?",
+        "answer": "Source-code handover and setup documentation can be included in the agreed project scope. Hosting, external services and ongoing maintenance are clarified at the start."
+      },
+      {
+        "question": "How do custom product configurators work?",
+        "answer": "Options and compatibility rules are defined around your product, with an interface that updates the preview as choices change. Store and checkout integration depend on the platform and agreed scope."
+      },
+      {
+        "question": "What happens after launch?",
+        "answer": "We review the handover and any remaining requirements. Ongoing maintenance, improvements and support are scoped separately."
+      }
+    ]
+  }
+}
